@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С первым днём лета!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .container {
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(to bottom, #00d9ff 0%, #00d9ff 70%, #4a90e2 70%, #4a90e2 100%);
+            position: relative;
+            cursor: pointer;
+        }
+
+        /* Солнце */
+        .sun {
+            position: absolute;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 120px;
+            background: #ffd700;
+            border-radius: 50%;
+            box-shadow: 0 0 60px #ffd700, 0 0 100px #ffa500;
+            animation: pulse 3s ease-in-out infinite, rotate 20s linear infinite;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .sun:hover {
+            transform: translateX(-50%) scale(1.2);
+        }
+
+        /* Лучи солнца */
+        .sun-ray {
+            position: absolute;
+            width: 8px;
+            height: 40px;
+            background: #ffd700;
+            left: 50%;
+            top: 50%;
+            transform-origin: center -20px;
+            border-radius: 4px;
+            animation: rayGlow 2s ease-in-out infinite;
+        }
+
+        .sun-ray:nth-child(1) { transform: translate(-50%, -50%) rotate(0deg); animation-delay: 0s; }
+        .sun-ray:nth-child(2) { transform: translate(-50%, -50%) rotate(45deg); animation-delay: 0.25s; }
+        .sun-ray:nth-child(3) { transform: translate(-50%, -50%) rotate(90deg); animation-delay: 0.5s; }
+        .sun-ray:nth-child(4) { transform: translate(-50%, -50%) rotate(135deg); animation-delay: 0.75s; }
+        .sun-ray:nth-child(5) { transform: translate(-50%, -50%) rotate(180deg); animation-delay: 1s; }
+        .sun-ray:nth-child(6) { transform: translate(-50%, -50%) rotate(225deg); animation-delay: 1.25s; }
+        .sun-ray:nth-child(7) { transform: translate(-50%, -50%) rotate(270deg); animation-delay: 1.5s; }
+        .sun-ray:nth-child(8) { transform: translate(-50%, -50%) rotate(315deg); animation-delay: 1.75s; }
+
+        /* Волны */
+        .waves {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .wave {
+            position: absolute;
+            bottom: 0;
+            width: 200%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%234a90e2' fill-opacity='1' d='M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+            background-size: 50% 100%;
+            animation: waveMove 10s linear infinite;
+            opacity: 0.8;
+        }
+
+        .wave:nth-child(2) {
+            bottom: 10px;
+            animation: waveMove 7s linear infinite reverse;
+            opacity: 0.6;
+            filter: brightness(1.1);
+        }
+
+        .wave:nth-child(3) {
+            bottom: 20px;
+            animation: waveMove 5s linear infinite;
+            opacity: 0.4;
+            filter: brightness(1.2);
+        }
+
+        /* Текст приветствия */
+        .greeting {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3), 0 0 20px rgba(255,215,0,0.8);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .greeting h1 {
+            font-size: 4em;
+            margin-bottom: 20px;
+            animation: fadeInUp 2s ease-out, float 3s ease-in-out infinite;
+            letter-spacing: 3px;
+        }
+
+        .greeting p {
+            font-size: 1.8em;
+            animation: fadeInUp 2s ease-out 0.5s both, float 3s ease-in-out infinite 0.5s;
+        }
+
+        .date {
+            font-size: 1.3em;
+            margin-top: 15px;
+            opacity: 0.9;
+            animation: fadeInUp 2s ease-out 1s both;
+        }
+
+        /* Частицы (искры) */
+        .particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ffd700;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: particleFloat 4s ease-in-out infinite;
+        }
+
+        /* Анимации */
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 60px #ffd700, 0 0 100px #ffa500; }
+            50% { box-shadow: 0 0 80px #ffd700, 0 0 120px #ffa500, 0 0 150px #ff8c00; }
+        }
+
+        @keyframes rotate {
+            from { transform: translateX(-50%) rotate(0deg); }
+            to { transform: translateX(-50%) rotate(360deg); }
+        }
+
+        @keyframes rayGlow {
+            0%, 100% { opacity: 1; height: 40px; }
+            50% { opacity: 0.6; height: 30px; }
+        }
+
+        @keyframes waveMove {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes particleFloat {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Эффект при клике */
+        .click-effect {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #ffd700 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: clickExpand 0.6s ease-out forwards;
+        }
+
+        @keyframes clickExpand {
+            to {
+                width: 100px;
+                height: 100px;
+                opacity: 0;
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .greeting h1 { font-size: 2.5em; }
+            .greeting p { font-size: 1.3em; }
+            .sun { width: 80px; height: 80px; top: 60px; }
+            .waves { height: 150px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="container">
+        <!-- Солнце с лучами -->
+        <div class="sun" id="sun">
+            <div class="sun-ray"></div>
+            <div class="sun-ray"></div>
+            <div class="sun-ray"></div>
+            <div class="sun-ray"></div>
+            <div class="sun-ray"></div>
+            <div class="sun-ray"></div>
+            <div class="sun-ray"></div>
+            <div class="sun-ray"></div>
+        </div>
+
+        <!-- Приветствие -->
+        <div class="greeting">
+            <h1>☀️ С первым днём лета! ☀️</h1>
+            <p>Пусть это лето будет ярким и солнечным!</p>
+            <div class="date">1 июня 2026</div>
+        </div>
+
+        <!-- Волны -->
+        <div class="waves">
+            <div class="wave"></div>
+            <div class="wave"></div>
+            <div class="wave"></div>
+        </div>
+    </div>
+
+    <script>
+        const container = document.getElementById('container');
+        const sun = document.getElementById('sun');
+        
+        // Создание частиц при клике
+        container.addEventListener('click', (e) => {
+            // Эффект клика
+            const clickEffect = document.createElement('div');
+            clickEffect.className = 'click-effect';
+            clickEffect.style.left = e.clientX + 'px';
+            clickEffect.style.top = e.clientY + 'px';
+            container.appendChild(clickEffect);
+            
+            setTimeout(() => clickEffect.remove(), 600);
+            
+            // Создание нескольких частиц
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    createParticle(e.clientX, e.clientY);
+                }, i * 100);
+            }
+        });
+
+        // Создание плавающих частиц
+        function createParticle(x, y) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = x + (Math.random() - 0.5) * 100 + 'px';
+            particle.style.top = y + 'px';
+            particle.style.background = `hsl(${Math.random() * 60 + 30}, 100%, 50%)`;
+            particle.style.width = particle.style.height = (Math.random() * 10 + 5) + 'px';
+            
+            container.appendChild(particle);
+            
+            setTimeout(() => particle.remove(), 4000);
+        }
+
+        // Автоматическое создание частиц от солнца
+        setInterval(() => {
+            const sunRect = sun.getBoundingClientRect();
+            const x = sunRect.left + sunRect.width / 2;
+            const y = sunRect.top + sunRect.height / 2;
+            createParticle(x, y);
+        }, 800);
+
+        // Изменение цвета при наведении на солнце
+        sun.addEventListener('mouseenter', () => {
+            document.body.style.cursor = 'pointer';
+        });
+
+        // Случайное изменение интенсивности волн
+        setInterval(() => {
+            const waves = document.querySelectorAll('.wave');
+            waves.forEach(wave => {
+                wave.style.filter = `brightness(${1 + Math.random() * 0.3})`;
+            });
+        }, 3000);
+    </script>
+</body>
+</html>
